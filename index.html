@@ -105,7 +105,7 @@ aside{border-right:1px solid var(--line);box-shadow:none}
     if (titleEl) {
       titleEl.textContent = "Добрый день, " + employee.name;
     }
-
+alert("Авторизация успешна. Имя из базы: " + employee.name);
     setStatus("Вход выполнен: " + employee.name);
     console.log("Coffee Time: авторизация успешна");
   } catch (error) {
