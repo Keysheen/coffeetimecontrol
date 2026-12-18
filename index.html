@@ -52,20 +52,31 @@ aside{border-right:1px solid var(--line);box-shadow:none}
 
 </style></head>
 
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
 (async function () {
-  if (!window.Telegram || !window.Telegram.WebApp) return;
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (!tg) return;
 
-  const tg = window.Telegram.WebApp;
   tg.ready();
   tg.expand();
 
-  if (!tg.initData) return;
+  const statusEl = document.getElementById("auth-status");
+
+  function setStatus(message) {
+    if (statusEl) statusEl.textContent = message;
+  }
+
+  if (!tg.initData) {
+    setStatus("Открой приложение через Telegram");
+    return;
+  }
+
+  setStatus("Выполняем вход...");
 
   try {
-    const response = await console.log("initData present:", Boolean(tg.initData), "length:", tg.initData.length); 
-    fetch(
+    const response = await fetch(
       "https://coffee-time-api.kiryhaznaet.workers.dev/api/auth",
       {
         method: "POST",
@@ -75,12 +86,30 @@ aside{border-right:1px solid var(--line);box-shadow:none}
     );
 
     const result = await response.json();
-    console.log("Coffee Time auth:", result);
+
+    if (!response.ok || !result.authenticated || !result.employee) {
+      setStatus(result.error || "Не удалось войти");
+      return;
+    }
+
+    const employee = result.employee;
+
+    // Обновляем элементы, если они присутствуют в HTML.
+    const nameEl = document.getElementById("employee-name");
+    const roleEl = document.getElementById("employee-role");
+
+    if (nameEl) nameEl.textContent = employee.name;
+    if (roleEl) roleEl.textContent = employee.role;
+
+    setStatus("Вход выполнен: " + employee.name);
+    console.log("Coffee Time: авторизация успешна");
   } catch (error) {
-    console.error("Coffee Time connection failed");
+    setStatus("Не удалось связаться с сервером");
+    console.error("Coffee Time: ошибка соединения");
   }
 })();
 </script>
+
 <body><div class="app"><aside><div class="brand"><div class="bean" aria-hidden="true">CT</div><div><strong>Coffee Time</strong><small>management studio</small></div></div><div><div class="nav-label">Рабочее пространство</div><nav class="nav" id="sideNav"><button class="active" data-page="home"><span class="ico">⌂</span>Обзор</button><button data-page="inventory"><span class="ico">▦</span>Склад</button><button data-page="purchases"><span class="ico">↗</span>Умные закупки</button><button data-page="invoices"><span class="ico">▤</span>Накладные</button><button data-page="analytics"><span class="ico">▥</span>Аналитика</button></nav><div class="nav-label" style="margin-top:22px">Команда</div><nav class="nav"><button data-page="ai"><span class="ico">✧</span>ИИ-директор <span style="margin-left:auto;font-size:9px;color:#dfb78c">DEMO</span></button><button data-page="team"><span class="ico">♧</span>Команда</button></nav></div><div class="side-bottom"><nav class="nav"><button data-page="profile"><span class="ico">⚙</span>Настройки</button></nav><div class="user-mini"><div class="avatar">ЕИ</div><div><b>Егор Иванов</b><small>Директор · демо-режим</small></div></div></div></aside>
 <main class="main"><header class="topbar"><div><div class="eyebrow" id="pageEyebrow">ПАНЕЛЬ УПРАВЛЕНИЯ</div><h1 id="pageTitle">Добрый день, Егор</h1></div><div class="top-actions"><button class="icon-btn" title="Уведомления" onclick="toast('Новых уведомлений нет')">♧</button><button class="secondary desktop-only" onclick="toast('Это демонстрационные данные')">Демо-режим</button><button class="primary" onclick="go('ai')">✧ Спросить ИИ</button></div></header>
 <section class="section active" id="page-home"><div class="welcome"><div><div class="eyebrow">ПЯТНИЦА · КОФЕЙНЯ № 1</div><h2>Хороший день начинается<br>с ясных цифр.</h2><p>Вот что происходит в твоей кофейне сегодня.</p></div><div class="date-pill" id="todayDate">Сегодня</div></div><div class="grid"><div class="card"><div class="metric-top">Выручка сегодня <span class="metric-icon">↗</span></div><div class="metric-value">€ 1 284</div><div class="metric-foot"><span class="up">↑ 12,8%</span> к прошлой неделе</div></div><div class="card"><div class="metric-top">Операционная прибыль <span class="metric-icon">◈</span></div><div class="metric-value">€ 386</div><div class="metric-foot"><span class="up">30,1%</span> маржинальность</div></div><div class="card"><div class="metric-top">Чеки сегодня <span class="metric-icon">▤</span></div><div class="metric-value">176</div><div class="metric-foot">Средний чек <b>€ 7,30</b></div></div><div class="card"><div class="metric-top">Нужен заказ <span class="metric-icon">!</span></div><div class="metric-value">4 <span style="font-size:13px;color:var(--muted);font-weight:500">позиции</span></div><div class="metric-foot"><span class="down">2 критических</span> остатка</div></div></div><div class="two-col"><div class="card"><div class="card-head"><div><h3>Динамика выручки</h3><p>Последние 7 дней · демонстрационные данные</p></div><button class="link-btn" onclick="go('analytics')">Вся аналитика ↗</button></div><div class="bars"><div class="bar-col"><div class="bar-value">€980</div><div class="bar" style="height:49%"></div><div class="bar-label">Сб</div></div><div class="bar-col"><div class="bar-value">€1.1k</div><div class="bar" style="height:57%"></div><div class="bar-label">Вс</div></div><div class="bar-col"><div class="bar-value">€890</div><div class="bar" style="height:44%"></div><div class="bar-label">Пн</div></div><div class="bar-col"><div class="bar-value">€1.2k</div><div class="bar" style="height:62%"></div><div class="bar-label">Вт</div></div><div class="bar-col"><div class="bar-value">€1.05k</div><div class="bar" style="height:54%"></div><div class="bar-label">Ср</div></div><div class="bar-col"><div class="bar-value">€1.4k</div><div class="bar" style="height:73%"></div><div class="bar-label">Чт</div></div><div class="bar-col"><div class="bar-value">€1.28k</div><div class="bar today" style="height:66%"></div><div class="bar-label">Пт</div></div></div></div><div class="card"><div class="card-head"><div><h3>Требует внимания</h3><p>Приоритетные задачи на сегодня</p></div><span class="status warn">3 задачи</span></div><div class="list"><div class="list-row"><div class="list-icon">🥛</div><div class="list-copy"><b>Молоко 3,5%</b><small>Остаток 4 л · минимум 10 л</small></div><span class="status bad">Критично</span></div><div class="list-row"><div class="list-icon">☕</div><div class="list-copy"><b>Зёрна House Blend</b><small>Остаток 2,4 кг · минимум 4 кг</small></div><span class="status warn">Заказать</span></div><div class="list-row"><div class="list-icon">📄</div><div class="list-copy"><b>Накладная поставщика</b><small>Нужно сверить 1 документ</small></div><span class="status">Проверить</span></div></div></div></div><div class="two-col"><div class="card"><div class="card-head"><div><h3>Последние операции</h3><p>Активность в кофейне</p></div><button class="link-btn" onclick="go('invoices')">Все документы ↗</button></div><div class="list"><div class="list-row"><div class="list-icon">🧾</div><div class="list-copy"><b>Продажи за утро</b><small>Сегодня, 11:42 · Касса № 1</small></div><div class="list-end">€ 428,50</div></div><div class="list-row"><div class="list-icon">📦</div><div class="list-copy"><b>Приёмка молочной продукции</b><small>Сегодня, 09:18 · демо-операция</small></div><span class="status good">Принято</span></div><div class="list-row"><div class="list-icon">👤</div><div class="list-copy"><b>Открытие смены</b><small>Сегодня, 07:55 · Максим</small></div><span class="status good">Готово</span></div></div></div><div class="card"><div class="card-head"><div><h3>Совет ИИ-директора</h3><p>Рекомендация на основе демо-данных</p></div><div class="metric-icon">✧</div></div><p style="font-size:13px;line-height:1.7;margin:4px 0 16px">«Проверь остаток молока перед вечерним пиком. По текущему темпу продаж запаса может не хватить примерно к 17:00».</p><button class="primary" onclick="go('ai')">Обсудить рекомендацию →</button></div></div></section>
