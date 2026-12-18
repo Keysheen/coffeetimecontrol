@@ -55,6 +55,7 @@ aside{border-right:1px solid var(--line);box-shadow:none}
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
+
 (async function () {
   const tg = window.Telegram && window.Telegram.WebApp;
   if (!tg) return;
@@ -94,12 +95,16 @@ aside{border-right:1px solid var(--line);box-shadow:none}
 
     const employee = result.employee;
 
-    // Обновляем элементы, если они присутствуют в HTML.
     const nameEl = document.getElementById("employee-name");
     const roleEl = document.getElementById("employee-role");
+    const titleEl = document.getElementById("pageTitle");
 
     if (nameEl) nameEl.textContent = employee.name;
     if (roleEl) roleEl.textContent = employee.role;
+
+    if (titleEl) {
+      titleEl.textContent = "Добрый день, " + employee.name;
+    }
 
     setStatus("Вход выполнен: " + employee.name);
     console.log("Coffee Time: авторизация успешна");
@@ -108,6 +113,7 @@ aside{border-right:1px solid var(--line);box-shadow:none}
     console.error("Coffee Time: ошибка соединения");
   }
 })();
+
 </script>
 
 <body><div class="app"><aside><div class="brand"><div class="bean" aria-hidden="true">CT</div><div><strong>Coffee Time</strong><small>management studio</small></div></div><div><div class="nav-label">Рабочее пространство</div><nav class="nav" id="sideNav"><button class="active" data-page="home"><span class="ico">⌂</span>Обзор</button><button data-page="inventory"><span class="ico">▦</span>Склад</button><button data-page="purchases"><span class="ico">↗</span>Умные закупки</button><button data-page="invoices"><span class="ico">▤</span>Накладные</button><button data-page="analytics"><span class="ico">▥</span>Аналитика</button></nav><div class="nav-label" style="margin-top:22px">Команда</div><nav class="nav"><button data-page="ai"><span class="ico">✧</span>ИИ-директор <span style="margin-left:auto;font-size:9px;color:#dfb78c">DEMO</span></button><button data-page="team"><span class="ico">♧</span>Команда</button></nav></div><div class="side-bottom"><nav class="nav"><button data-page="profile"><span class="ico">⚙</span>Настройки</button></nav><div class="user-mini"><div class="avatar">ЕИ</div><div><b>Егор Иванов</b><small>Директор · демо-режим</small></div></div></div></aside>
