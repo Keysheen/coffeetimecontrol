@@ -64,7 +64,8 @@ aside{border-right:1px solid var(--line);box-shadow:none}
   if (!tg.initData) return;
 
   try {
-    const response = await fetch(
+    const response = await console.log("initData present:", Boolean(tg.initData), "length:", tg.initData.length); 
+    fetch(
       "https://coffee-time-api.kiryhaznaet.workers.dev/api/auth",
       {
         method: "POST",
