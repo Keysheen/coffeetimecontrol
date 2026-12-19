@@ -162,6 +162,38 @@ const displayName = employee.name;
 <p id="checkout-status" style="font-size:13px;"></p>
 </div>
 <div class="grid"><div class="card"><div class="metric-top">Выручка сегодня <span class="metric-icon">↗</span></div><div class="metric-value">€ 1 284</div><div class="metric-foot"><span class="up">↑ 12,8%</span> к прошлой неделе</div></div><div class="card"><div class="metric-top">Операционная прибыль <span class="metric-icon">◈</span></div><div class="metric-value">€ 386</div><div class="metric-foot"><span class="up">30,1%</span> маржинальность</div></div><div class="card"><div class="metric-top">Чеки сегодня <span class="metric-icon">▤</span></div><div class="metric-value">176</div><div class="metric-foot">Средний чек <b>€ 7,30</b></div></div><div class="card"><div class="metric-top">Нужен заказ <span class="metric-icon">!</span></div><div class="metric-value">4 <span style="font-size:13px;color:var(--muted);font-weight:500">позиции</span></div><div class="metric-foot"><span class="down">2 критических</span> остатка</div></div></div><div class="two-col"><div class="card"><div class="card-head"><div><h3>Динамика выручки</h3><p>Последние 7 дней · демонстрационные данные</p></div><button class="link-btn" onclick="go('analytics')">Вся аналитика ↗</button></div><div class="bars"><div class="bar-col"><div class="bar-value">€980</div><div class="bar" style="height:49%"></div><div class="bar-label">Сб</div></div><div class="bar-col"><div class="bar-value">€1.1k</div><div class="bar" style="height:57%"></div><div class="bar-label">Вс</div></div><div class="bar-col"><div class="bar-value">€890</div><div class="bar" style="height:44%"></div><div class="bar-label">Пн</div></div><div class="bar-col"><div class="bar-value">€1.2k</div><div class="bar" style="height:62%"></div><div class="bar-label">Вт</div></div><div class="bar-col"><div class="bar-value">€1.05k</div><div class="bar" style="height:54%"></div><div class="bar-label">Ср</div></div><div class="bar-col"><div class="bar-value">€1.4k</div><div class="bar" style="height:73%"></div><div class="bar-label">Чт</div></div><div class="bar-col"><div class="bar-value">€1.28k</div><div class="bar today" style="height:66%"></div><div class="bar-label">Пт</div></div></div></div><div class="card"><div class="card-head"><div><h3>Требует внимания</h3><p>Приоритетные задачи на сегодня</p></div><span class="status warn">3 задачи</span></div><div class="list"><div class="list-row"><div class="list-icon">🥛</div><div class="list-copy"><b>Молоко 3,5%</b><small>Остаток 4 л · минимум 10 л</small></div><span class="status bad">Критично</span></div><div class="list-row"><div class="list-icon">☕</div><div class="list-copy"><b>Зёрна House Blend</b><small>Остаток 2,4 кг · минимум 4 кг</small></div><span class="status warn">Заказать</span></div><div class="list-row"><div class="list-icon">📄</div><div class="list-copy"><b>Накладная поставщика</b><small>Нужно сверить 1 документ</small></div><span class="status">Проверить</span></div></div></div></div><div class="two-col"><div class="card"><div class="card-head"><div><h3>Последние операции</h3><p>Активность в кофейне</p></div><button class="link-btn" onclick="go('invoices')">Все документы ↗</button></div><div class="list"><div class="list-row"><div class="list-icon">🧾</div><div class="list-copy"><b>Продажи за утро</b><small>Сегодня, 11:42 · Касса № 1</small></div><div class="list-end">€ 428,50</div></div><div class="list-row"><div class="list-icon">📦</div><div class="list-copy"><b>Приёмка молочной продукции</b><small>Сегодня, 09:18 · демо-операция</small></div><span class="status good">Принято</span></div><div class="list-row"><div class="list-icon">👤</div><div class="list-copy"><b>Открытие смены</b><small>Сегодня, 07:55 · Максим</small></div><span class="status good">Готово</span></div></div></div><div class="card"><div class="card-head"><div><h3>Совет ИИ-директора</h3><p>Рекомендация на основе демо-данных</p></div><div class="metric-icon">✧</div></div><p style="font-size:13px;line-height:1.7;margin:4px 0 16px">«Проверь остаток молока перед вечерним пиком. По текущему темпу продаж запаса может не хватить примерно к 17:00».</p><button class="primary" onclick="go('ai')">Обсудить рекомендацию →</button></div></div></section>
+<section class="section" id="page-attendance">
+  <div class="section-title">
+    <div>
+      <h2>Рабочее время</h2>
+      <p>Приходы и уходы сотрудников</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <label for="attendance-date"
+      style="display:block;font-weight:700;margin-bottom:8px;">
+      Дата смен
+    </label>
+
+    <input
+      id="attendance-date"
+      type="date"
+      style="width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);"
+    >
+
+    <button
+      id="attendance-refresh"
+      class="primary"
+      type="button"
+      style="width:100%;margin-top:12px;">
+      Обновить журнал
+    </button>
+
+    <p id="attendance-journal-status"></p>
+    <div id="attendance-journal-list"></div>
+  </div>
+</section>
 <section class="section" id="page-inventory">
 <div class="card" style="margin-bottom:18px;">
   <h3 style="margin-top:0;">📦 Пересчёт остатков</h3>
