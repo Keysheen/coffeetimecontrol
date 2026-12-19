@@ -301,4 +301,59 @@ function sendTeam(e){e.preventDefault();const i=document.getElementById('teamInp
     }
   });
 })();
+</script><script>
+(function () {
+  const button = document.getElementById("check-in-button");
+  const status = document.getElementById("attendance-status");
+
+  if (!button || !status) return;
+
+  button.addEventListener("click", async function () {
+    const tg = window.Telegram && window.Telegram.WebApp;
+    const cafeSelect = document.getElementById("cafe-select");
+    const cafe = cafeSelect ? cafeSelect.value : "";
+
+    if (!tg || !tg.initData) {
+      status.textContent = "Открой Coffee Time через Telegram.";
+      return;
+    }
+
+    if (!cafe) {
+      status.textContent = "Сначала выбери точку на главной.";
+      return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Фиксируем время прихода...";
+
+    try {
+      const response = await fetch(
+        "https://coffee-time-api.kiryhaznaet.workers.dev/api/attendance/check-in",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            initData: tg.initData,
+            cafe_name: cafe
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Не удалось записать приход.");
+      }
+
+      status.textContent =
+        "✅ Приход записан! " + result.employee_name +
+        ", точка " + result.cafe_name +
+        ". Время зафиксировано сервером.";
+      button.textContent = "Приход отмечен";
+    } catch (error) {
+      status.textContent = "Ошибка: " + error.message;
+      button.disabled = false;
+    }
+  });
+})();
 </script></body></html>
