@@ -365,4 +365,50 @@ function sendTeam(e){e.preventDefault();const i=document.getElementById('teamInp
     }
   });
 })();
+</script><script>
+(function () {
+  const button = document.getElementById("check-out-button");
+  const status = document.getElementById("checkout-status");
+
+  if (!button || !status) return;
+
+  button.addEventListener("click", async function () {
+    const tg = window.Telegram && window.Telegram.WebApp;
+
+    if (!tg || !tg.initData) {
+      status.textContent = "Открой Coffee Time через Telegram.";
+      return;
+    }
+
+    if (!confirm("Точно закрыть рабочую смену?")) return;
+
+    button.disabled = true;
+    status.textContent = "Закрываем смену...";
+
+    try {
+      const response = await fetch(
+        "https://coffee-time-api.kiryhaznaet.workers.dev/api/attendance/check-out",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ initData: tg.initData })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Не удалось закрыть смену.");
+      }
+
+      status.textContent =
+        "✅ Смена закрыта! Точка: " + result.cafe_name +
+        ". Время сохранено сервером.";
+      button.textContent = "Смена закрыта";
+    } catch (error) {
+      status.textContent = "⚠️ " + error.message;
+      button.disabled = false;
+    }
+  });
+})();
 </script></body></html>
