@@ -134,10 +134,21 @@ const displayName = employee.name;
 if (roleEl) roleEl.textContent = employee.role;
 
 const isManager = ["admin", "director"].includes(employee.role);
+const isStaff = employee.role === "staff";
 
 const attendancePanel = document.getElementById("page-attendance");
-if (attendancePanel && isManager) {
-  attendancePanel.style.display = "block";
+if (attendancePanel) {
+  attendancePanel.style.display = isManager ? "block" : "none";
+}
+
+const cafeCard = document.getElementById("staff-cafe-card");
+if (cafeCard) {
+  cafeCard.style.display = isStaff ? "block" : "none";
+}
+
+const staffAttendanceCard = document.getElementById("staff-attendance-card");
+if (staffAttendanceCard) {
+  staffAttendanceCard.style.display = isStaff ? "block" : "none";
 }
 
     if (titleEl) {
@@ -202,7 +213,7 @@ if (attendancePanel && isManager) {
     <div id="attendance-journal-list"></div>
   </div>
 </div>
-  <div class="card" style="margin-bottom:18px;">
+<div id="staff-attendance-card" class="card" style="margin-bottom:18px;">
   <h3 style="margin-top:0;">🕒 Учёт рабочего времени</h3>
   <p id="attendance-status" style="color:var(--muted);font-size:13px;">
     Выбери точку и отметь приход на работу.
