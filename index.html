@@ -94,16 +94,22 @@ aside{border-right:1px solid var(--line);box-shadow:none}
     }
 
     const employee = result.employee;
+const tgUser = tg.initDataUnsafe?.user;
 
+const telegramName = tgUser
+  ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ")
+  : "";
+
+const displayName = telegramName || employee.name;
     const nameEl = document.getElementById("employee-name");
     const roleEl = document.getElementById("employee-role");
     const titleEl = document.getElementById("pageTitle");
 
-    if (nameEl) nameEl.textContent = employee.name;
+    if (nameEl) nameEl.textContent = displayName;
     if (roleEl) roleEl.textContent = employee.role;
 
     if (titleEl) {
-      titleEl.textContent = "Добрый день, " + employee.name;
+      titleEl.textContent = "Рад видеть, " + displayName;
     }
     setStatus("Вход выполнен: " + employee.name);
     console.log("Coffee Time: авторизация успешна");
