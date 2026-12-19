@@ -223,4 +223,68 @@ function sendTeam(e){e.preventDefault();const i=document.getElementById('teamInp
     sessionStorage.setItem("coffeeTimeCafe", select.value);
   });
 })();
+</script><script>
+(function () {
+  const form = document.getElementById("inventory-form");
+  if (!form) return;
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const status = document.getElementById("inventory-status");
+    const button = form.querySelector('button[type="submit"]');
+    const tg = window.Telegram && window.Telegram.WebApp;
+    const cafe = document.getElementById("cafe-select").value;
+    const item = document.getElementById("count-item").value.trim();
+    const quantity = document.getElementById("count-quantity").value;
+    const note = document.getElementById("count-note").value.trim();
+
+    if (!tg || !tg.initData) {
+      status.textContent = "Открой приложение через Telegram.";
+      return;
+    }
+
+    if (!cafe) {
+      status.textContent = "Сначала выбери точку на главной странице.";
+      return;
+    }
+
+    button.disabled = true;
+    status.textContent = "Сохраняем пересчёт...";
+
+    try {
+      const response = await fetch(
+        "https://coffee-time-api.kiryhaznaet.workers.dev/api/inventory",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            initData: tg.initData,
+            cafe_name: cafe,
+            item_name: item,
+            quantity: Number(quantity),
+            note: note
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || "Не удалось сохранить");
+      }
+
+      status.textContent =
+        "Сохранено! Точка: " + result.cafe_name +
+        ", сотрудник: " + result.employee_name;
+
+      form.reset();
+    } catch (error) {
+      status.textContent =
+        error.message || "Ошибка сохранения. Попробуй ещё раз.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
 </script></body></html>
