@@ -108,9 +108,11 @@ const displayName = employee.name;
     if (nameEl) nameEl.textContent = displayName;
 if (roleEl) roleEl.textContent = employee.role;
 
-const attendanceNav = document.getElementById("attendance-nav");
-if (attendanceNav && ["admin", "director"].includes(employee.role)) {
-  attendanceNav.style.display = "";
+const isManager = ["admin", "director"].includes(employee.role);
+
+const attendancePanel = document.getElementById("page-attendance");
+if (attendancePanel && isManager) {
+  attendancePanel.style.display = "block";
 }
 
     if (titleEl) {
@@ -143,31 +145,7 @@ if (attendanceNav && ["admin", "director"].includes(employee.role)) {
     <option value="СФЕРА">СФЕРА</option>
   </select>
 </div>
-  <div class="card" style="margin-bottom:18px;">
-  <h3 style="margin-top:0;">🕒 Учёт рабочего времени</h3>
-  <p id="attendance-status" style="color:var(--muted);font-size:13px;">
-    Выбери точку и отметь приход на работу.
-  </p>
-  <button
-    id="check-in-button"
-    class="primary"
-    type="button"
-    style="width:100%;"
-  >
-    Я на месте
-  </button>
-    <button
-  id="check-out-button"
-  type="button"
-  style="width:100%;margin-top:10px;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);"
->
-  Закрыть смену
-</button>
-
-<p id="checkout-status" style="font-size:13px;"></p>
-</div>
-<div class="grid"><div class="card"><div class="metric-top">Выручка сегодня <span class="metric-icon">↗</span></div><div class="metric-value">€ 1 284</div><div class="metric-foot"><span class="up">↑ 12,8%</span> к прошлой неделе</div></div><div class="card"><div class="metric-top">Операционная прибыль <span class="metric-icon">◈</span></div><div class="metric-value">€ 386</div><div class="metric-foot"><span class="up">30,1%</span> маржинальность</div></div><div class="card"><div class="metric-top">Чеки сегодня <span class="metric-icon">▤</span></div><div class="metric-value">176</div><div class="metric-foot">Средний чек <b>€ 7,30</b></div></div><div class="card"><div class="metric-top">Нужен заказ <span class="metric-icon">!</span></div><div class="metric-value">4 <span style="font-size:13px;color:var(--muted);font-weight:500">позиции</span></div><div class="metric-foot"><span class="down">2 критических</span> остатка</div></div></div><div class="two-col"><div class="card"><div class="card-head"><div><h3>Динамика выручки</h3><p>Последние 7 дней · демонстрационные данные</p></div><button class="link-btn" onclick="go('analytics')">Вся аналитика ↗</button></div><div class="bars"><div class="bar-col"><div class="bar-value">€980</div><div class="bar" style="height:49%"></div><div class="bar-label">Сб</div></div><div class="bar-col"><div class="bar-value">€1.1k</div><div class="bar" style="height:57%"></div><div class="bar-label">Вс</div></div><div class="bar-col"><div class="bar-value">€890</div><div class="bar" style="height:44%"></div><div class="bar-label">Пн</div></div><div class="bar-col"><div class="bar-value">€1.2k</div><div class="bar" style="height:62%"></div><div class="bar-label">Вт</div></div><div class="bar-col"><div class="bar-value">€1.05k</div><div class="bar" style="height:54%"></div><div class="bar-label">Ср</div></div><div class="bar-col"><div class="bar-value">€1.4k</div><div class="bar" style="height:73%"></div><div class="bar-label">Чт</div></div><div class="bar-col"><div class="bar-value">€1.28k</div><div class="bar today" style="height:66%"></div><div class="bar-label">Пт</div></div></div></div><div class="card"><div class="card-head"><div><h3>Требует внимания</h3><p>Приоритетные задачи на сегодня</p></div><span class="status warn">3 задачи</span></div><div class="list"><div class="list-row"><div class="list-icon">🥛</div><div class="list-copy"><b>Молоко 3,5%</b><small>Остаток 4 л · минимум 10 л</small></div><span class="status bad">Критично</span></div><div class="list-row"><div class="list-icon">☕</div><div class="list-copy"><b>Зёрна House Blend</b><small>Остаток 2,4 кг · минимум 4 кг</small></div><span class="status warn">Заказать</span></div><div class="list-row"><div class="list-icon">📄</div><div class="list-copy"><b>Накладная поставщика</b><small>Нужно сверить 1 документ</small></div><span class="status">Проверить</span></div></div></div></div><div class="two-col"><div class="card"><div class="card-head"><div><h3>Последние операции</h3><p>Активность в кофейне</p></div><button class="link-btn" onclick="go('invoices')">Все документы ↗</button></div><div class="list"><div class="list-row"><div class="list-icon">🧾</div><div class="list-copy"><b>Продажи за утро</b><small>Сегодня, 11:42 · Касса № 1</small></div><div class="list-end">€ 428,50</div></div><div class="list-row"><div class="list-icon">📦</div><div class="list-copy"><b>Приёмка молочной продукции</b><small>Сегодня, 09:18 · демо-операция</small></div><span class="status good">Принято</span></div><div class="list-row"><div class="list-icon">👤</div><div class="list-copy"><b>Открытие смены</b><small>Сегодня, 07:55 · Максим</small></div><span class="status good">Готово</span></div></div></div><div class="card"><div class="card-head"><div><h3>Совет ИИ-директора</h3><p>Рекомендация на основе демо-данных</p></div><div class="metric-icon">✧</div></div><p style="font-size:13px;line-height:1.7;margin:4px 0 16px">«Проверь остаток молока перед вечерним пиком. По текущему темпу продаж запаса может не хватить примерно к 17:00».</p><button class="primary" onclick="go('ai')">Обсудить рекомендацию →</button></div></div></section>
-<section class="section" id="page-attendance">
+  <div class="card" id="page-attendance" style="display:none;margin-bottom:18px;">
   <div class="section-title">
     <div>
       <h2>Рабочее время</h2>
@@ -198,7 +176,32 @@ if (attendanceNav && ["admin", "director"].includes(employee.role)) {
     <p id="attendance-journal-status"></p>
     <div id="attendance-journal-list"></div>
   </div>
-</section>
+</div>
+  <div class="card" style="margin-bottom:18px;">
+  <h3 style="margin-top:0;">🕒 Учёт рабочего времени</h3>
+  <p id="attendance-status" style="color:var(--muted);font-size:13px;">
+    Выбери точку и отметь приход на работу.
+  </p>
+  <button
+    id="check-in-button"
+    class="primary"
+    type="button"
+    style="width:100%;"
+  >
+    Я на месте
+  </button>
+    <button
+  id="check-out-button"
+  type="button"
+  style="width:100%;margin-top:10px;padding:13px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);"
+>
+  Закрыть смену
+</button>
+
+<p id="checkout-status" style="font-size:13px;"></p>
+</div>
+<div class="grid"><div class="card"><div class="metric-top">Выручка сегодня <span class="metric-icon">↗</span></div><div class="metric-value">€ 1 284</div><div class="metric-foot"><span class="up">↑ 12,8%</span> к прошлой неделе</div></div><div class="card"><div class="metric-top">Операционная прибыль <span class="metric-icon">◈</span></div><div class="metric-value">€ 386</div><div class="metric-foot"><span class="up">30,1%</span> маржинальность</div></div><div class="card"><div class="metric-top">Чеки сегодня <span class="metric-icon">▤</span></div><div class="metric-value">176</div><div class="metric-foot">Средний чек <b>€ 7,30</b></div></div><div class="card"><div class="metric-top">Нужен заказ <span class="metric-icon">!</span></div><div class="metric-value">4 <span style="font-size:13px;color:var(--muted);font-weight:500">позиции</span></div><div class="metric-foot"><span class="down">2 критических</span> остатка</div></div></div><div class="two-col"><div class="card"><div class="card-head"><div><h3>Динамика выручки</h3><p>Последние 7 дней · демонстрационные данные</p></div><button class="link-btn" onclick="go('analytics')">Вся аналитика ↗</button></div><div class="bars"><div class="bar-col"><div class="bar-value">€980</div><div class="bar" style="height:49%"></div><div class="bar-label">Сб</div></div><div class="bar-col"><div class="bar-value">€1.1k</div><div class="bar" style="height:57%"></div><div class="bar-label">Вс</div></div><div class="bar-col"><div class="bar-value">€890</div><div class="bar" style="height:44%"></div><div class="bar-label">Пн</div></div><div class="bar-col"><div class="bar-value">€1.2k</div><div class="bar" style="height:62%"></div><div class="bar-label">Вт</div></div><div class="bar-col"><div class="bar-value">€1.05k</div><div class="bar" style="height:54%"></div><div class="bar-label">Ср</div></div><div class="bar-col"><div class="bar-value">€1.4k</div><div class="bar" style="height:73%"></div><div class="bar-label">Чт</div></div><div class="bar-col"><div class="bar-value">€1.28k</div><div class="bar today" style="height:66%"></div><div class="bar-label">Пт</div></div></div></div><div class="card"><div class="card-head"><div><h3>Требует внимания</h3><p>Приоритетные задачи на сегодня</p></div><span class="status warn">3 задачи</span></div><div class="list"><div class="list-row"><div class="list-icon">🥛</div><div class="list-copy"><b>Молоко 3,5%</b><small>Остаток 4 л · минимум 10 л</small></div><span class="status bad">Критично</span></div><div class="list-row"><div class="list-icon">☕</div><div class="list-copy"><b>Зёрна House Blend</b><small>Остаток 2,4 кг · минимум 4 кг</small></div><span class="status warn">Заказать</span></div><div class="list-row"><div class="list-icon">📄</div><div class="list-copy"><b>Накладная поставщика</b><small>Нужно сверить 1 документ</small></div><span class="status">Проверить</span></div></div></div></div><div class="two-col"><div class="card"><div class="card-head"><div><h3>Последние операции</h3><p>Активность в кофейне</p></div><button class="link-btn" onclick="go('invoices')">Все документы ↗</button></div><div class="list"><div class="list-row"><div class="list-icon">🧾</div><div class="list-copy"><b>Продажи за утро</b><small>Сегодня, 11:42 · Касса № 1</small></div><div class="list-end">€ 428,50</div></div><div class="list-row"><div class="list-icon">📦</div><div class="list-copy"><b>Приёмка молочной продукции</b><small>Сегодня, 09:18 · демо-операция</small></div><span class="status good">Принято</span></div><div class="list-row"><div class="list-icon">👤</div><div class="list-copy"><b>Открытие смены</b><small>Сегодня, 07:55 · Максим</small></div><span class="status good">Готово</span></div></div></div><div class="card"><div class="card-head"><div><h3>Совет ИИ-директора</h3><p>Рекомендация на основе демо-данных</p></div><div class="metric-icon">✧</div></div><p style="font-size:13px;line-height:1.7;margin:4px 0 16px">«Проверь остаток молока перед вечерним пиком. По текущему темпу продаж запаса может не хватить примерно к 17:00».</p><button class="primary" onclick="go('ai')">Обсудить рекомендацию →</button></div></div></section>
+
 <section class="section" id="page-inventory">
 <div class="card" style="margin-bottom:18px;">
   <h3 style="margin-top:0;">📦 Пересчёт остатков</h3>
@@ -246,9 +249,6 @@ if (attendanceNav && ["admin", "director"].includes(employee.role)) {
 </div></section>
 <section class="section" id="page-profile"><div class="section-title"><div><div class="eyebrow">ПРОФИЛЬ И ПРЕДПОЧТЕНИЯ</div><h2>Настройки</h2><p>Параметры демо-приложения</p></div></div><div class="profile-grid"><div class="card profile-card"><div class="avatar">ЕИ</div><h3>Егор Иванов</h3><p>Директор · Coffee Time</p><span class="status warn">Демо-профиль</span><div style="margin-top:17px"><button class="secondary" onclick="toast('Настоящие профили появятся после настройки авторизации')">Изменить профиль</button></div></div><div class="card"><div class="card-head"><div><h3>Предпочтения приложения</h3><p>Внешний вид и режим отображения</p></div></div><div class="setting-row"><div><b>Тема оформления</b><small>Автоматически по настройкам телефона</small></div><span class="status good">Авто</span></div><div class="setting-row"><div><b>Демонстрационные данные</b><small>Показатели не связаны с реальной кофейней</small></div><span class="status warn">Включены</span></div><div class="setting-row"><div><b>Интеграция с iiko</b><small>Не подключена — изменения не отправляются</small></div><span class="status">Ожидает</span></div><div class="setting-row"><div><b>Уведомления</b><small>В этой версии только визуальный макет</small></div><button class="switch" onclick="toast('Настройка уведомлений пока демонстрационная')" aria-label="Уведомления"></button></div></div></div><p class="demo-note">Coffee Time · концепт интерфейса. Для реальной работы потребуются защищённый сервер, база данных и авторизация Telegram.</p></section>
 </main></div><nav class="mobile-nav" id="mobileNav"><button class="active" data-page="home"><span class="nav-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Обзор</button><button data-page="inventory"><span class="nav-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 8-4 8 4-8 4zM4 7v10l8 4 8-4V7M12 11v10"/></svg></span>Склад</button><button data-page="purchases"><span class="nav-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6M10 21h.01M18 21h.01"/></svg></span>Закупки</button><button data-page="ai"><span class="nav-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></span>ИИ-директор</button><button data-page="team"><span class="nav-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.5V20"/></svg></span>Команда
-</button>
-<button data-page="attendance" id="attendance-nav" style="display:none">
-  <span class="nav-svg">🕒</span>Время
 </button>
 </nav><div class="toast" id="toast"></div>
 
