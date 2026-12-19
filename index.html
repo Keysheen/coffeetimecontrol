@@ -100,7 +100,7 @@ const telegramName = tgUser
   ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ")
   : "";
 
-const displayName = telegramName || employee.name;
+const displayName = employee.name;
     const nameEl = document.getElementById("employee-name");
     const roleEl = document.getElementById("employee-role");
     const titleEl = document.getElementById("pageTitle");
