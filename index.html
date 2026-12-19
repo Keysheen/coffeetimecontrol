@@ -599,7 +599,8 @@ function sendTeam(e){e.preventDefault();const i=document.getElementById('teamInp
   button.addEventListener("click", function () {
     const isHidden = content.style.display === "none";
 
-    content.style.display = isHidden ? "block" : "none";
+content.style.display = isHidden ? "block" : "none";
+button.closest("#page-attendance").style.display = "block";
     button.textContent = isHidden ? "Свернуть −" : "Развернуть +";
   });
 })();
