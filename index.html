@@ -106,7 +106,12 @@ const displayName = employee.name;
     const titleEl = document.getElementById("pageTitle");
 
     if (nameEl) nameEl.textContent = displayName;
-    if (roleEl) roleEl.textContent = employee.role;
+if (roleEl) roleEl.textContent = employee.role;
+
+const attendanceNav = document.getElementById("attendance-nav");
+if (attendanceNav && ["admin", "director"].includes(employee.role)) {
+  attendanceNav.style.display = "";
+}
 
     if (titleEl) {
       titleEl.textContent = "Рад видеть, " + displayName;
@@ -240,7 +245,13 @@ const displayName = employee.name;
   </div>
 </div></section>
 <section class="section" id="page-profile"><div class="section-title"><div><div class="eyebrow">ПРОФИЛЬ И ПРЕДПОЧТЕНИЯ</div><h2>Настройки</h2><p>Параметры демо-приложения</p></div></div><div class="profile-grid"><div class="card profile-card"><div class="avatar">ЕИ</div><h3>Егор Иванов</h3><p>Директор · Coffee Time</p><span class="status warn">Демо-профиль</span><div style="margin-top:17px"><button class="secondary" onclick="toast('Настоящие профили появятся после настройки авторизации')">Изменить профиль</button></div></div><div class="card"><div class="card-head"><div><h3>Предпочтения приложения</h3><p>Внешний вид и режим отображения</p></div></div><div class="setting-row"><div><b>Тема оформления</b><small>Автоматически по настройкам телефона</small></div><span class="status good">Авто</span></div><div class="setting-row"><div><b>Демонстрационные данные</b><small>Показатели не связаны с реальной кофейней</small></div><span class="status warn">Включены</span></div><div class="setting-row"><div><b>Интеграция с iiko</b><small>Не подключена — изменения не отправляются</small></div><span class="status">Ожидает</span></div><div class="setting-row"><div><b>Уведомления</b><small>В этой версии только визуальный макет</small></div><button class="switch" onclick="toast('Настройка уведомлений пока демонстрационная')" aria-label="Уведомления"></button></div></div></div><p class="demo-note">Coffee Time · концепт интерфейса. Для реальной работы потребуются защищённый сервер, база данных и авторизация Telegram.</p></section>
-</main></div><nav class="mobile-nav" id="mobileNav"><button class="active" data-page="home"><span class="nav-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Обзор</button><button data-page="inventory"><span class="nav-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 8-4 8 4-8 4zM4 7v10l8 4 8-4V7M12 11v10"/></svg></span>Склад</button><button data-page="purchases"><span class="nav-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6M10 21h.01M18 21h.01"/></svg></span>Закупки</button><button data-page="ai"><span class="nav-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></span>ИИ-директор</button><button data-page="team"><span class="nav-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.5V20"/></svg></span>Команда</button></nav><div class="toast" id="toast"></div>
+</main></div><nav class="mobile-nav" id="mobileNav"><button class="active" data-page="home"><span class="nav-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Обзор</button><button data-page="inventory"><span class="nav-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 8-4 8 4-8 4zM4 7v10l8 4 8-4V7M12 11v10"/></svg></span>Склад</button><button data-page="purchases"><span class="nav-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 1.9-1.4L22 8H6M10 21h.01M18 21h.01"/></svg></span>Закупки</button><button data-page="ai"><span class="nav-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></span>ИИ-директор</button><button data-page="team"><span class="nav-svg"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.5V20"/></svg></span>Команда
+</button>
+<button data-page="attendance" id="attendance-nav" style="display:none">
+  <span class="nav-svg">🕒</span>Время
+</button>
+</nav><div class="toast" id="toast"></div>
+
 <script>
 
 const titles={
@@ -441,6 +452,95 @@ function sendTeam(e){e.preventDefault();const i=document.getElementById('teamInp
     } catch (error) {
       status.textContent = "⚠️ " + error.message;
       button.disabled = false;
+    }
+  });
+})();
+</script>
+<script>
+(function () {
+  const dateInput = document.getElementById("attendance-date");
+  const refreshButton = document.getElementById("attendance-refresh");
+  const status = document.getElementById("attendance-journal-status");
+  const list = document.getElementById("attendance-journal-list");
+
+  if (!dateInput || !refreshButton || !status || !list) return;
+
+  dateInput.value = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Moscow",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(new Date());
+
+  function formatTime(value) {
+    if (!value) return "Не закрыта";
+    return new Date(value).toLocaleTimeString("ru-RU", {
+      timeZone: "Europe/Moscow",
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+  }
+
+  refreshButton.addEventListener("click", async function () {
+    const tg = window.Telegram && window.Telegram.WebApp;
+
+    if (!tg || !tg.initData) {
+      status.textContent = "Открой приложение через Telegram.";
+      return;
+    }
+
+    refreshButton.disabled = true;
+    status.textContent = "Загружаю журнал...";
+    list.replaceChildren();
+
+    try {
+      const response = await fetch(
+        "https://coffee-time-api.kiryhaznaet.workers.dev/api/attendance/journal",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            initData: tg.initData,
+            date: dateInput.value
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.error || data.message || "Не удалось загрузить журнал");
+      }
+
+      if (!data.shifts || data.shifts.length === 0) {
+        status.textContent = "За эту дату смен нет.";
+        return;
+      }
+
+      data.shifts.forEach(function (shift) {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.style.marginTop = "12px";
+
+        const heading = document.createElement("h3");
+        heading.textContent = shift.employee_name || shift.name || "Сотрудник";
+
+        const details = document.createElement("p");
+        details.style.whiteSpace = "pre-line";
+        details.textContent =
+          "Точка: " + (shift.cafe_name || "—") +
+          "\nПриход: " + formatTime(shift.check_in) +
+          "\nУход: " + formatTime(shift.check_out);
+
+        card.append(heading, details);
+        list.appendChild(card);
+      });
+
+      status.textContent = "Смен найдено: " + data.shifts.length;
+    } catch (error) {
+      status.textContent = "Ошибка: " + error.message;
+    } finally {
+      refreshButton.disabled = false;
     }
   });
 })();
