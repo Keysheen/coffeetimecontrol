@@ -181,13 +181,20 @@ if (staffAttendanceCard) {
     <option value="СФЕРА">СФЕРА</option>
   </select>
 </div>
-<div class="card" id="page-attendance" style="display:none;width:100%;box-sizing:border-box;margin:18px 0;grid-column:1 / -1;">
-  <div class="section-title">
-    <div>
-      <h2>Рабочее время</h2>
-      <p>Приходы и уходы сотрудников</p>
-    </div>
+
+<div class="section-title" style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+  <div>
+    <h2 style="margin:0;font-size:18px;">Рабочее время</h2>
+    <p style="margin:4px 0 0;font-size:12px;">Приходы и уходы сотрудников</p>
   </div>
+  <button
+    id="attendance-toggle"
+    type="button"
+    class="secondary"
+    style="flex-shrink:0;padding:8px 12px;"
+  >Свернуть −</button>
+</div>
+
 
   <div class="card">
     <label for="attendance-date"
