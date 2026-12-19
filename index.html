@@ -195,7 +195,7 @@ if (staffAttendanceCard) {
   >Свернуть −</button>
 </div>
 
-
+<div id="attendance-content">
   <div class="card">
     <label for="attendance-date"
       style="display:block;font-weight:700;margin-bottom:8px;">
@@ -217,8 +217,9 @@ if (staffAttendanceCard) {
     </button>
 
     <p id="attendance-journal-status"></p>
-    <div id="attendance-journal-list"></div>
+   <div id="attendance-journal-list"></div>
   </div>
+</div>
 </div>
 <div id="staff-attendance-card" class="card" style="margin-bottom:18px;">
   <h3 style="margin-top:0;">🕒 Учёт рабочего времени</h3>
@@ -585,6 +586,21 @@ function sendTeam(e){e.preventDefault();const i=document.getElementById('teamInp
     } finally {
       refreshButton.disabled = false;
     }
+  });
+})();
+</script>
+<script>
+(function () {
+  const button = document.getElementById("attendance-toggle");
+  const content = document.getElementById("attendance-content");
+
+  if (!button || !content) return;
+
+  button.addEventListener("click", function () {
+    const isHidden = content.style.display === "none";
+
+    content.style.display = isHidden ? "block" : "none";
+    button.textContent = isHidden ? "Свернуть −" : "Развернуть +";
   });
 })();
 </script></body></html>
