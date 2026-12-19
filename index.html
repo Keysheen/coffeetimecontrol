@@ -173,4 +173,24 @@ function switchTeamChat(room){if(!teamRooms[room])return;activeTeamRoom=room;con
 function appendTeamMessage(box,initials,name,time,text,mine){const row=document.createElement('div');row.className='team-message'+(mine?' mine':'');if(!mine){const av=document.createElement('span');av.className='avatar';av.textContent=initials;row.appendChild(av)}const content=document.createElement('div');content.className='team-message-content';const meta=document.createElement('div');meta.className='team-message-meta';const b=document.createElement('b');b.textContent=name;const t=document.createElement('time');t.textContent=time;meta.append(b,t);const bubble=document.createElement('div');bubble.className='team-bubble';bubble.textContent=text;content.append(meta,bubble);row.appendChild(content);if(mine){const av=document.createElement('span');av.className='avatar';av.textContent=initials;row.appendChild(av)}box.appendChild(row)}
 function filterTeamChats(){const q=document.getElementById('teamSearch').value.toLowerCase();document.querySelectorAll('.team-chat-item').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?'flex':'none')}
 function sendTeam(e){e.preventDefault();const i=document.getElementById('teamInput');const v=i.value.trim();if(!v)return;const box=document.getElementById('teamMessages');const now=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit'}).format(new Date());appendTeamMessage(box,'ЕИ','Егор Иванов',now,v,true);teamRooms[activeTeamRoom].messages.push(['ЕИ','Егор Иванов',now,v]);i.value='';box.scrollTop=box.scrollHeight;const active=document.querySelector('.team-chat-item.active .team-chat-copy small');if(active)active.textContent=v;toast('Сообщение добавлено только в текущий демо-сеанс')}
+</script><div id="cafe-selector" style="padding:16px;">
+  <label for="cafe-select">Точка, на которой работаешь:</label>
+  <select id="cafe-select" style="display:block;width:100%;padding:12px;margin-top:8px;">
+    <option value="">Выбери точку</option>
+    <option value="МИР">МИР</option>
+    <option value="ТЦ">ТЦ</option>
+    <option value="ТЕРЕМОК">ТЕРЕМОК</option>
+    <option value="СФЕРА">СФЕРА</option>
+  </select>
+</div><script>
+(function () {
+  const select = document.getElementById("cafe-select");
+  if (!select) return;
+
+  select.value = sessionStorage.getItem("coffeeTimeCafe") || "";
+
+  select.addEventListener("change", function () {
+    sessionStorage.setItem("coffeeTimeCafe", select.value);
+  });
+})();
 </script></body></html>
